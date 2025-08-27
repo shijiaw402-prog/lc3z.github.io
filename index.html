@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>济南市历城第三中学 - 官方网站</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind 配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1E40AF', // 深蓝主色调
+                        secondary: '#DC2626', // 红色辅助色
+                        accent: '#F59E0B', // 金色点缀
+                        neutral: '#F3F4F6', // 浅灰背景
+                        'neutral-dark': '#4B5563', // 深灰文字
+                    },
+                    fontFamily: {
+                        sans: ['Noto Sans SC', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            .text-shadow-lg {
+                text-shadow: 0 4px 8px rgba(0,0,0,0.12), 0 2px 4px rgba(0,0,0,0.08);
+            }
+            .transition-navbar {
+                transition: background-color 0.3s, padding 0.3s, box-shadow 0.3s;
+            }
+        }
+    </style>
+</head>
+<body class="font-sans text-neutral-dark bg-white">
+    <!-- 导航栏 -->
+    <header id="navbar" class="fixed w-full z-50 transition-navbar bg-transparent">
+        <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+            <!-- 学校Logo和名称 -->
+            <div class="flex items-center space-x-3">
+                <!-- 校徽 -->
+                <div class="w-12 h-12 flex items-center justify-center">
+                    <img src="https://pic.baike.soso.com/ugc/baikepic2/0/20230402161343-1730924126_png_576_576_302522.jpg/800" alt="济南市历城第三中学校徽" class="w-full h-full object-contain">
+                </div>
+                <div>
+                    <h1 class="text-white font-bold text-lg md:text-xl text-shadow">济南市历城第三中学</h1>
+                    <p class="text-white/80 text-xs hidden md:block">Li Cheng No.3 Middle School</p>
+                </div>
+            </div>
+            
+            <!-- 桌面导航菜单 -->
+            <nav class="hidden md:flex items-center space-x-8">
+                <a href="#home" class="text-white hover:text-accent transition-colors font-medium">首页</a>
+                <a href="#about" class="text-white hover:text-accent transition-colors font-medium">学校简介</a>
+                <a href="#news" class="text-white hover:text-accent transition-colors font-medium">新闻公告</a>
+                <a href="#culture" class="text-white hover:text-accent transition-colors font-medium">学校文化</a>
+                <a href="#honors" class="text-white hover:text-accent transition-colors font-medium">学校荣誉</a>
+            </nav>
+            
+            <!-- 移动端菜单按钮 -->
+            <button id="menuBtn" class="md:hidden text-white text-2xl focus:outline-none">
+                <i class="fa fa-bars"></i>
+            </button>
+        </div>
+        
+        <!-- 移动端导航菜单 -->
+        <div id="mobileMenu" class="md:hidden bg-white shadow-lg absolute w-full left-0 top-full transform -translate-y-full opacity-0 transition-all duration-300 pointer-events-none">
+            <div class="container mx-auto px-4 py-3 flex flex-col space-y-4">
+                <a href="#home" class="text-primary hover:text-accent transition-colors py-2 border-b border-gray-100">首页</a>
+                <a href="#about" class="text-primary hover:text-accent transition-colors py-2 border-b border-gray-100">学校简介</a>
+                <a href="#news" class="text-primary hover:text-accent transition-colors py-2 border-b border-gray-100">新闻公告</a>
+                <a href="#culture" class="text-primary hover:text-accent transition-colors py-2 border-b border-gray-100">学校文化</a>
+                <a href="#honors" class="text-primary hover:text-accent transition-colors py-2">学校荣誉</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 英雄区域 -->
+    <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <!-- 轮播图 -->
+        <div id="carousel" class="absolute inset-0 w-full h-full">
+            <div class="carousel-item absolute inset-0 opacity-100 transition-opacity duration-1000">
+                <img src="https://pic.baike.soso.com/ugc/baikepic2/0/ori-20230402161336-856615733_jpeg_500_375_87953.jpg/800" alt="济南市历城第三中学校园风光" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-black/30"></div>
+            </div>
+            <div class="carousel-item absolute inset-0 opacity-0 transition-opacity duration-1000">
+                <img src="https://cdn.media.4kool.com/p/6AE252383EB1C647/4.jpg" alt="济南市历城第三中学教学楼" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-black/30"></div>
+            </div>
+            <div class="carousel-item absolute inset-0 opacity-0 transition-opacity duration-1000">
+                <img src="https://cdn.media.4kool.com/p/6AE252383EB1C647/5.jpg" alt="济南市历城第三中学操场" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-black/30"></div>
+            </div>
+        </div>
+        
+        <!-- 轮播控制按钮 -->
+        <button id="prevSlide" class="absolute left-4 top-1/2 -translate-y-1/2 bg-white/20 hover:bg-white/40 text-white w-10 h-10 rounded-full flex items-center justify-center transition-all z-10">
+            <i class="fa fa-chevron-left"></i>
+        </button>
+        <button id="nextSlide" class="absolute right-4 top-1/2 -translate-y-1/2 bg-white/20 hover:bg-white/40 text-white w-10 h-10 rounded-full flex items-center justify-center transition-all z-10">
+            <i class="fa fa-chevron-right"></i>
+        </button>
+        
+        <!-- 轮播指示器 -->
+        <div class="absolute bottom-8 left-0 right-0 flex justify-center space-x-2 z-10">
+            <button class="carousel-indicator w-3 h-3 rounded-full bg-white opacity-100" data-index="0"></button>
+            <button class="carousel-indicator w-3 h-3 rounded-full bg-white opacity-50" data-index="1"></button>
+            <button class="carousel-indicator w-3 h-3 rounded-full bg-white opacity-50" data-index="2"></button>
+        </div>
+        
+        <!-- 主标题 -->
+        <div class="container mx-auto px-4 z-10 text-center">
+            <h1 class="text-[clamp(2rem,5vw,4rem)] font-bold text-white mb-4 text-shadow-lg">
+                济南市历城第三中学
+            </h1>
+            <p class="text-[clamp(1rem,2vw,1.5rem)] text-white/90 max-w-3xl mx-auto mb-8 text-shadow">
+                厚德 慎思 笃行
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#about" class="bg-primary hover:bg-primary/90 text-white font-medium py-3 px-8 rounded-lg transition-all transform hover:scale-105 shadow-lg">
+                    了解学校
+                </a>
+            </div>
+        </div>
+        
+        <!-- 向下滚动指示 -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 text-white animate-bounce z-10">
+            <a href="#about" class="flex flex-col items-center">
+                <span class="text-sm mb-2">向下滚动</span>
+                <i class="fa fa-chevron-down"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- 学校简介 -->
+    <section id="about" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,3vw,2.5rem)] font-bold text-primary mb-4">学校简介</h2>
+                <div class="w-20 h-1 bg-accent mx-auto"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="order-2 md:order-1">
+                    <h3 class="text-2xl font-semibold mb-6 text-neutral-dark">济南市历城第三中学</h3>
+                    <p class="text-gray-700 mb-4 leading-relaxed">
+                        济南市历城第三中学是历城区直属公立全日制初级中学，始建于1977年，开始校名为历城县洪楼中学，后易名为济南市历城第二十中学，1979年开始招生，当时借用洪楼小学教室和办公室。
+                    </p>
+                    <p class="text-gray-700 mb-4 leading-relaxed">
+                        1980年成立济南市郊区后，改名为郊区第七中学，1981年学校正式建成并开始招收初中生。1987年郊区撤销后更名为济南市历城第三中学，1989年被济南市编委确定为副县级单位。
+                    </p>
+                    <p class="text-gray-700 mb-4 leading-relaxed">
+                        2000年7月学校改为全日制初中。2011年8月，历城三中与东临的原济南艺术学校签订有偿使用合同，2012年2月正式交付使用，扩大了办学规模。
+                    </p>
+                    
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8">
+                        <div class="bg-neutral rounded-lg p-4 text-center transform transition-transform hover:scale-105">
+                            <div class="text-primary text-3xl font-bold mb-2">1977</div>
+                            <div class="text-gray-600 text-sm">建校年份</div>
+                        </div>
+                        <div class="bg-neutral rounded-lg p-4 text-center transform transition-transform hover:scale-105">
+                            <div class="text-primary text-3xl font-bold mb-2">38</div>
+                            <div class="text-gray-600 text-sm">教学班级</div>
+                        </div>
+                        <div class="bg-neutral rounded-lg p-4 text-center transform transition-transform hover:scale-105">
+                            <div class="text-primary text-3xl font-bold mb-2">1850</div>
+                            <div class="text-gray-600 text-sm">在校学生</div>
+                        </div>
+                        <div class="bg-neutral rounded-lg p-4 text-center transform transition-transform hover:scale-105">
+                            <div class="text-primary text-3xl font-bold mb-2">125</div>
+                            <div class="text-gray-600 text-sm">教职工</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="order-1 md:order-2 relative">
+                    <img src="https://cdn.media.4kool.com/p/6AE252383EB1C647/4.jpg" alt="济南市历城第三中学教学楼" class="w-full h-auto rounded-lg shadow-xl">
+                    <div class="absolute -bottom-6 -left-6 bg-accent text-white p-4 rounded-lg shadow-lg hidden md:block">
+                        <p class="font-bold text-lg">山东省规范化学校</p>
+                        <p class="text-sm opacity-90">2014年获评</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 学校规模 -->
+            <div class="mt-16 bg-neutral rounded-lg p-8">
+                <h3 class="text-xl font-semibold mb-6 text-primary">学校规模</h3>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <p class="text-gray-700 mb-4">
+                            学校位于洪翔路256号，地处洪楼广场以北、山大老校西邻，地理位置优越。学校占地19735平方米，建筑面积11895平方米，校园环境优美，教学设施完善。
+                        </p>
+                        <p class="text-gray-700">
+                            学校现有38个教学班，学生1850人，教职工125人，其中高级教师23人，占比约20%，形成了一支结构合理、经验丰富、爱岗敬业的教师队伍。
+                        </p>
+                    </div>
+                    <div>
+                        <canvas id="schoolScaleChart" width="400" height="250"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 学校文化 -->
+    <section id="culture" class="py-20 bg-primary/5">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,3vw,2.5rem)] font-bold text-primary mb-4">学校文化</h2>
+                <div class="w-20 h-1 bg-accent mx-auto"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <img src="https://cdn.media.4kool.com/p/6AE252383EB1C647/5.jpg" alt="济南市历城第三中学校园风光" class="w-full h-auto rounded-lg shadow-xl">
+                </div>
+                
+                <div>
+                    <div class="bg-white p-8 rounded-lg shadow-md mb-8">
+                        <h3 class="text-2xl font-semibold mb-6 text-primary flex items-center">
+                            <i class="fa fa-book text-accent mr-3"></i> 校训
+                        </h3>
+                        <p class="text-3xl font-bold text-center text-neutral-dark mb-4">厚德 慎思 笃行</p>
+                        <p class="text-gray-600 text-center">
+                            品德高尚，谨慎思考，认真实践
+                        </p>
+                    </div>
+                    
+                    <div class="bg-white p-8 rounded-lg shadow-md">
+                        <h3 class="text-2xl font-semibold mb-6 text-primary flex items-center">
+                            <i class="fa fa-lightbulb-o text-accent mr-3"></i> 办学理念
+                        </h3>
+                        <p class="text-2xl font-bold text-center text-neutral-dark mb-4">知行合一，做最好的自己</p>
+                        <p class="text-gray-600">
+                            学校秉持"知行合一，做最好的自己"的办学理念，注重理论与实践相结合，鼓励每位学生发挥潜能，追求卓越，成为最好的自己。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 学校荣誉 -->
+    <section id="honors" class="py-20 bg-neutral">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,3vw,2.5rem)] font-bold text-primary mb-4">学校荣誉</h2>
+                <div class="w-20 h-1 bg-accent mx-auto mb-6"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    学校办学成果显著，获得多项荣誉称号
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-lg shadow-md transform transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="font-semibold text-lg text-primary">山东省规范化学校</h3>
+                        <span class="bg-primary/10 text-primary text-sm px-3 py-1 rounded-full">2014.06</span>
+                    </div>
+                    <p class="text-gray-600 text-sm">
+                        学校于2014年6月被评为山东省规范化学校，标志着学校办学水平达到省级标准。
+                    </p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-md transform transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="font-semibold text-lg text-primary">山东省教学示范学校</h3>
+                        <span class="bg-primary/10 text-primary text-sm px-3 py-1 rounded-full">2011.09</span>
+                    </div>
+                    <p class="text-gray-600 text-sm">
+                        2011年9月，学校被评为山东省教学示范学校，彰显了学校在教学方面的突出成绩。
+                    </p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-md transform transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="font-semibold text-lg text-primary">全国青少年校园足球特色学校</h3>
+                        <span class="bg-primary/10 text-primary text-sm px-3 py-1 rounded-full">2016.06</span>
+                    </div>
+                    <p class="text-gray-600 text-sm">
+                        2016年6月，学校被评为全国青少年校园足球特色学校，足球运动成为学校特色之一。
+                    </p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-md transform transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="font-semibold text-lg text-primary">济南市德育先进单位</h3>
+                        <span class="bg-primary/10 text-primary text-sm px-3 py-1 rounded-full">2012.12</span>
+                    </div>
+                    <p class="text-gray-600 text-sm">
+                        学校重视德育工作，2012年12月被评为济南市德育先进单位，德育工作成效显著。
+                    </p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-md transform transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="font-semibold text-lg text-primary">济南市未成年人思想道德建设"优秀家长学校"</h3>
+                        <span class="bg-primary/10 text-primary text-sm px-3 py-1 rounded-full">2011</span>
+                    </div>
+                    <p class="text-gray-600 text-sm">
+                        2011年，学校在未成年人思想道德建设方面成绩突出，被评为"优秀家长学校"。
+                    </p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-md transform transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="font-semibold text-lg text-primary">济南市教书育人先进单位</h3>
+                        <span class="bg-primary/10 text-primary text-sm px-3 py-1 rounded-full"></span>
+                    </div>
+                    <p class="text-gray-600 text-sm">
+                        学校以教学质量为生命线，注重教书育人，被评为济南市教书育人先进单位。
+                    </p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-md transform transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="font-semibold text-lg text-primary">济南市中小学京剧进校园先进单位</h3>
+                        <span class="bg-primary/10 text-primary text-sm px-3 py-1 rounded-full"></span>
+                    </div>
+                    <p class="text-gray-600 text-sm">
+                        学校积极推动京剧艺术进校园，在传统文化教育方面成绩显著，获此荣誉。
+                    </p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-md transform transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="font-semibold text-lg text-primary">济南市学科"四结合"教学改革实验先进单位</h3>
+                        <span class="bg-primary/10 text-primary text-sm px-3 py-1 rounded-full">2003.12.24</span>
+                    </div>
+                    <p class="text-gray-600 text-sm">
+                        2003年12月24日，学校在学科"四结合"教学改革实验中表现突出，被评为先进单位。
+                    </p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-md transform transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="font-semibold text-lg text-primary">济南市语言文字规范化示范学校</h3>
+                        <span class="bg-primary/10 text-primary text-sm px-3 py-1 rounded-full">2010.01</span>
+                    </div>
+                    <p class="text-gray-600 text-sm">
+                        2010年1月，学校被评为济南市语言文字规范化示范学校，推动了语言文字规范化工作。
+                    </p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-md transform transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="font-semibold text-lg text-primary">历城区初中教学先进单位</h3>
+                        <span class="bg-primary/10 text-primary text-sm px-3 py-1 rounded-full">2010.09</span>
+                    </div>
+                    <p class="text-gray-600 text-sm">
+                        2010年9月，学校教学工作成绩显著，被历城区教育局评为"初中教学先进单位"，并多次获此荣誉。
+                    </p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-md transform transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="font-semibold text-lg text-primary">历城区首批"学生行为习惯示范校"</h3>
+                        <span class="bg-primary/10 text-primary text-sm px-3 py-1 rounded-full">2010.02</span>
+                    </div>
+                    <p class="text-gray-600 text-sm">
+                        2010年2月，学校被评为历城区首批"学生行为习惯示范校"，在学生管理方面成效显著。
+                    </p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-md transform transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="font-semibold text-lg text-primary">历城区三星级艺术学校</h3>
+                        <span class="bg-primary/10 text-primary text-sm px-3 py-1 rounded-full">2012.12</span>
+                    </div>
+                    <p class="text-gray-600 text-sm">
+                        2012年12月，学校艺术教育成果显著，被历城区教育局评为"三星级艺术学校"。
+                    </p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-md transform transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="font-semibold text-lg text-primary">济南市总工会职工代表大会规范化先进单位</h3>
+                        <span class="bg-primary/10 text-primary text-sm px-3 py-1 rounded-full">2006.06</span>
+                    </div>
+                    <p class="text-gray-600 text-sm">
+                        2006年6月，学校被济南市总工会评为2005年度职工代表大会规范化先进单位。
+                    </p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-md transform transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="font-semibold text-lg text-primary">历城区教职工太极拳（扇、剑）比赛一等奖</h3>
+                        <span class="bg-primary/10 text-primary text-sm px-3 py-1 rounded-full">2018</span>
+                    </div>
+                    <p class="text-gray-600 text-sm">
+                        2018年，学校教职工在历城区太极拳（扇、剑）比赛中表现优异，荣获一等奖。
+                    </p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-md transform transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="font-semibold text-lg text-primary">历城区先进基层党组织</h3>
+                        <span class="bg-primary/10 text-primary text-sm px-3 py-1 rounded-full">2019.06</span>
+                    </div>
+                    <p class="text-gray-600 text-sm">
+                        2019年6月，学校党组织被历城区教育和体育局党组授予"先进基层党组织"称号。
+                    </p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-md transform transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="font-semibold text-lg text-primary">历城区助力"洪楼.家"建设贡献奖</h3>
+                        <span class="bg-primary/10 text-primary text-sm px-3 py-1 rounded-full">2020.01</span>
+                    </div>
+                    <p class="text-gray-600 text-sm">
+                        2020年1月，学校因在助力"洪楼.家"建设中做出突出贡献而获此荣誉。
+                    </p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-md transform transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="font-semibold text-lg text-primary">历城区五四红旗团委</h3>
+                        <span class="bg-primary/10 text-primary text-sm px-3 py-1 rounded-full"></span>
+                    </div>
+                    <p class="text-gray-600 text-sm">
+                        学校团委工作成绩显著，被评为历城区五四红旗团委，展现了优秀的团组织建设。
+                    </p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-md transform transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="font-semibold text-lg text-primary">济南市语言文字规范化示范学校</h3>
+                        <span class="bg-primary/10 text-primary text-sm px-3 py-1 rounded-full">2020.12</span>
+                    </div>
+                    <p class="text-gray-600 text-sm">
+                        2020年12月，学校再次被评为济南市语言文字规范化示范学校，持续推动语言文字规范化工作。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 新闻公告 -->
+    <section id="news" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,3vw,2.5rem)] font-bold text-primary mb-4">新闻公告</h2>
+                <div class="w-20 h-1 bg-accent mx-auto mb-6"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    及时了解学校最新动态、通知公告和教育资讯
+                </p>
+            </div>
+            
+            <div class="text-center py-16 bg-neutral rounded-lg">
+                <p class="text-gray-500">暂无最新新闻公告，敬请期待。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-primary text-white pt-16 pb-8">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-2 gap-8 mb-12">
+                <div>
+                    <div class="flex items-center space-x-3 mb-6">
+                        <!-- 页脚校徽 -->
+                        <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center p-1">
+                            <img src="https://pic.baike.soso.com/ugc/baikepic2/0/20230402161343-1730924126_png_576_576_302522.jpg/800" alt="济南市历城第三中学校徽" class="w-full h-full object-contain">
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg">济南市历城第三中学</h3>
+                            <p class="text-white/80 text-xs">Li Cheng No.3 Middle School</p>
+                        </div>
+                    </div>
+                    <p class="text-white/70">
+                        创办于1977年，历城区直属公立全日制初级中学，山东省规范化学校，秉承"厚德、慎思、笃行"的校训，践行"知行合一，做最好的自己"的办学理念。
+                    </p>
+                </div>
+                
+                <div>
+                    <h3 class="font-semibold text-lg mb-6">快速链接</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#home" class="text-white/70 hover:text-white transition-colors">首页</a></li>
+                        <li><a href="#about" class="text-white/70 hover:text-white transition-colors">学校简介</a></li>
+                        <li><a href="#news" class="text-white/70 hover:text-white transition-colors">新闻公告</a></li>
+                        <li><a href="#culture" class="text-white/70 hover:text-white transition-colors">学校文化</a></li>
+                        <li><a href="#honors" class="text-white/70 hover:text-white transition-colors">学校荣誉</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/20 pt-8">
+                <div class="flex flex-col md:flex-row justify-center items-center">
+                    <p class="text-white/60 text-sm text-center">
+                        该网站由学生搭建维护
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 返回顶部按钮 -->
+    <button id="backToTop" class="fixed bottom-8 right-8 bg-primary hover:bg-primary/90 text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg transform transition-all duration-300 opacity-0 translate-y-10 pointer-events-none">
+        <i class="fa fa-chevron-up"></i>
+    </button>
+
+    <!-- JavaScript -->
+    <script>
+        // 导航栏滚动效果
+        const navbar = document.getElementById('navbar');
+        const backToTop = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 100) {
+                navbar.classList.add('bg-primary', 'shadow-md', 'py-2');
+                navbar.classList.remove('bg-transparent', 'py-3');
+                backToTop.classList.remove('opacity-0', 'translate-y-10', 'pointer-events-none');
+            } else {
+                navbar.classList.remove('bg-primary', 'shadow-md', 'py-2');
+                navbar.classList.add('bg-transparent', 'py-3');
+                backToTop.classList.add('opacity-0', 'translate-y-10', 'pointer-events-none');
+            }
+        });
+        
+        // 移动端菜单
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        let menuOpen = false;
+        
+        menuBtn.addEventListener('click', function() {
+            if (menuOpen) {
+                mobileMenu.classList.add('-translate-y-full', 'opacity-0', 'pointer-events-none');
+                menuBtn.innerHTML = '<i class="fa fa-bars"></i>';
+            } else {
+                mobileMenu.classList.remove('-translate-y-full', 'opacity-0', 'pointer-events-none');
+                menuBtn.innerHTML = '<i class="fa fa-times"></i>';
+            }
+            menuOpen = !menuOpen;
+        });
+        
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                // 关闭移动端菜单
+                if (menuOpen) {
+                    mobileMenu.classList.add('-translate-y-full', 'opacity-0', 'pointer-events-none');
+                    menuBtn.innerHTML = '<i class="fa fa-bars"></i>';
+                    menuOpen = false;
+                }
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // 返回顶部
+        backToTop.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // 轮播图
+        const carouselItems = document.querySelectorAll('.carousel-item');
+        const indicators = document.querySelectorAll('.carousel-indicator');
+        const prevBtn = document.getElementById('prevSlide');
+        const nextBtn = document.getElementById('nextSlide');
+        let currentSlide = 0;
+        let slideInterval;
+        
+        function showSlide(index) {
+            // 隐藏所有幻灯片
+            carouselItems.forEach(item => {
+                item.classList.add('opacity-0');
+                item.classList.remove('opacity-100');
+            });
+            
+            // 重置所有指示器
+            indicators.forEach(indicator => {
+                indicator.classList.remove('opacity-100');
+                indicator.classList.add('opacity-50');
+            });
+            
+            // 显示当前幻灯片和激活当前指示器
+            carouselItems[index].classList.remove('opacity-0');
+            carouselItems[index].classList.add('opacity-100');
+            indicators[index].classList.remove('opacity-50');
+            indicators[index].classList.add('opacity-100');
+            
+            currentSlide = index;
+        }
+        
+        function nextSlide() {
+            let newIndex = currentSlide + 1;
+            if (newIndex >= carouselItems.length) {
+                newIndex = 0;
+            }
+            showSlide(newIndex);
+        }
+        
+        function prevSlide() {
+            let newIndex = currentSlide - 1;
+            if (newIndex < 0) {
+                newIndex = carouselItems.length - 1;
+            }
+            showSlide(newIndex);
+        }
+        
+        // 启动轮播
+        function startSlideInterval() {
+            slideInterval = setInterval(nextSlide, 5000);
+        }
+        
+        // 初始化轮播
+        startSlideInterval();
+        
+        // 轮播控制事件
+        prevBtn.addEventListener('click', function() {
+            clearInterval(slideInterval);
+            prevSlide();
+            startSlideInterval();
+        });
+        
+        nextBtn.addEventListener('click', function() {
+            clearInterval(slideInterval);
+            nextSlide();
+            startSlideInterval();
+        });
+        
+        // 指示器点击事件
+        indicators.forEach((indicator, index) => {
+            indicator.addEventListener('click', function() {
+                clearInterval(slideInterval);
+                showSlide(index);
+                startSlideInterval();
+            });
+        });
+        
+        // 学校规模图表
+        const scaleCtx = document.getElementById('schoolScaleChart').getContext('2d');
+        const scaleChart = new Chart(scaleCtx, {
+            type: 'bar',
+            data: {
+                labels: ['班级数', '学生数', '教职工数', '高级教师数'],
+                datasets: [{
+                    label: '学校规模数据',
+                    data: [38, 1850, 125, 23],
+                    backgroundColor: [
+                        'rgba(30, 64, 175, 0.7)',
+                        'rgba(220, 38, 38, 0.7)',
+                        'rgba(245, 158, 11, 0.7)',
+                        'rgba(16, 185, 129, 0.7)'
+                    ],
+                    borderWidth: 0,
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
